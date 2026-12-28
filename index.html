@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Through Your Eyes — Reinheart Edition</title>
+<style>
+:root {
+  --deep:#051F20;
+  --dark:#0B2B26;
+  --forest:#163832;
+  --moss:#235347;
+  --sage:#8EB69B;
+  --mint:#DAF1DE;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--deep);
+  color:var(--mint);
+  font-family:Georgia,serif;
+  min-height:100vh;
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+.page {
+  width:min(720px,92%);
+  margin:auto;
+  padding:35px 0 60px;
+}
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  letter-spacing:2px;
+  color:var(--sage);
+}
+.music {
+  background:transparent;
+  border:1px solid var(--sage);
+  color:var(--mint);
+  border-radius:30px;
+  padding:9px 14px;
+  font-size:12px;
+}
+.hero {
+  text-align:center;
+  padding:85px 10px 65px;
+}
+.eyebrow {
+  color:var(--sage);
+  letter-spacing:4px;
+  font:11px Arial,sans-serif;
+  text-transform:uppercase;
+}
+h1 {
+  font-size:clamp(42px,9vw,72px);
+  line-height:1.05;
+  font-weight:normal;
+  margin:24px 0;
+}
+h1 span {color:var(--sage);font-style:italic}
+.subtitle {
+  color:#B5CDBB;
+  font-size:15px;
+  line-height:1.8;
+  max-width:460px;
+  margin:0 auto;
+}
+.card {
+  background:var(--dark);
+  border:1px solid #235347;
+  border-radius:18px;
+  padding:28px;
+  margin:20px 0;
+}
+label {
+  display:block;
+  font:12px Arial,sans-serif;
+  color:var(--sage);
+  letter-spacing:1px;
+  margin-bottom:10px;
+}
+input,textarea {
+  width:100%;
+  background:#051F20;
+  border:1px solid #386354;
+  border-radius:10px;
+  color:var(--mint);
+  padding:14px;
+  outline:none;
+}
+input:focus,textarea:focus {border-color:var(--sage)}
+textarea {resize:vertical;min-height:95px}
+.small {
+  color:#9CB6A5;
+  font:12px Arial,sans-serif;
+  line-height:1.7;
+}
+.btn {
+  background:var(--sage);
+  color:var(--deep);
+  border:0;
+  border-radius:30px;
+  padding:14px 24px;
+  font: bold 13px Arial,sans-serif;
+  letter-spacing:1px;
+}
+.btn:hover {background:var(--mint)}
+.btn-outline {
+  background:transparent;
+  border:1px solid var(--sage);
+  color:var(--mint);
+}
+.actions {
+  display:flex;
+  gap:10px;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+.progress-wrap {margin:25px 0}
+.progress-text {
+  display:flex;
+  justify-content:space-between;
+  color:var(--sage);
+  font:11px Arial,sans-serif;
+  margin-bottom:9px;
+}
+.progress {
+  height:4px;
+  background:#235347;
+  border-radius:10px;
+  overflow:hidden;
+}
+.progress-bar {
+  height:100%;
+  width:0;
+  background:var(--mint);
+  transition:.3s;
+}
+.section-tag {
+  color:var(--sage);
+  font:11px Arial,sans-serif;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.question {
+  font-size:25px;
+  line-height:1.4;
+  margin:20px 0 10px;
+  font-weight:normal;
+}
+.translation {
+  color:#9CB6A5;
+  font-size:15px;
+  font-style:italic;
+  margin-bottom:25px;
+}
+#quiz,#ending {display:none}
+footer {
+  text-align:center;
+  color:#729483;
+  font:11px Arial,sans-serif;
+  letter-spacing:2px;
+  margin-top:65px;
+}
+hr {border:0;border-top:1px solid #235347;margin:25px 0}
+@media(max-width:500px) {
+  .card {padding:21px}
+  .hero {padding:65px 5px 45px}
+  .question {font-size:22px}
+  .actions button {flex:1}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <span>TYE · 2026</span>
+    <button class="music" id="musicBtn" onclick="toggleMusic()">♫ Play Music</button>
+  </div>
+
+  <section id="intro">
+    <div class="hero">
+      <div class="eyebrow">A little journey of perspective</div>
+      <h1>Through<br><span>Your Eyes</span></h1>
+      <p class="subtitle">
+        Everyone sees a different version of someone.
+        This is your chance to tell me how you see mine.
+        Be honest, be yourself, and enjoy the little journey.
+      </p>
+    </div>
+
+    <div class="card">
+      <label for="respondent">YOUR NAME / NAMA KAMU</label>
+      <input id="respondent" type="text" placeholder="Who are you?" maxlength="80">
+      <p class="small">Your name is required before starting.</p>
+      <hr>
+      <p class="small">
+        30 questions · 6 chapters<br>
+        Take your time. There are no right or wrong answers.
+      </p>
+      <button class="btn" style="width:100%;margin-top:15px" onclick="startQuiz()">
+        LET'S BEGIN →
+      </button>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="progress-wrap">
+      <div class="progress-text">
+        <span id="chapter">CHAPTER 01</span>
+        <span id="counter">1 / 30</span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="bar"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-tag" id="sectionName"></div>
+      <h2 class="question" id="question"></h2>
+      <div class="translation" id="translation"></div>
+      <textarea id="answer" placeholder="Write whatever comes to mind..."></textarea>
+      <div class="actions">
+        <button class="btn btn-outline" onclick="previousQuestion()">← BACK</button>
+        <button class="btn" onclick="nextQuestion()" id="nextBtn">NEXT →</button>
+      </div>
+    </div>
+    <p class="small" style="text-align:center">
+      Take your time. Your honest thoughts matter.
+    </p>
+  </section>
+
+  <section id="ending">
+    <div class="hero">
+      <div class="eyebrow">End of the journey</div>
+      <h1>Thank <span>You.</span></h1>
+      <p class="subtitle">
+        Thank you for taking the time to answer these questions.
+        Every perspective tells a story, and I'm glad you shared yours.
+      </p>
+    </div>
+    <div class="card">
+      <p style="text-align:center;line-height:1.8">
+        Your answers are ready. You can save a personal copy
+        or send them through WhatsApp.
+      </p>
+      <div class="actions">
+        <button class="btn btn-outline" style="width:100%" onclick="downloadAnswers()">
+          DOWNLOAD MY ANSWERS
+        </button>
+        <button class="btn" style="width:100%" onclick="sendWhatsApp()">
+          SEND VIA WHATSAPP →
+        </button>
+      </div>
+      <p class="small" style="text-align:center;margin-top:18px">
+        Thank you for seeing me through your eyes.
+      </p>
+    </div>
+  </section>
+
+  <footer>THROUGH YOUR EYES · THE REINHEART EDITION</footer>
+</div>
+
+<script>
+// GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT MILIKMU
+const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+// Nomor WhatsApp tujuan, format internasional tanpa tanda +
+const WHATSAPP_NUMBER = "6281316451820";
+
+const questions = [
+  {
+    section:"01 · First Impression",
+    en:"What was your first impression when you met Reinheart?",
+    id:"Apa kesan pertamamu ketika pertama kali bertemu Reinheart?"
+  },
+  {
+    section:"01 · First Impression",
+    en:"What do you think about Reinheart now?",
+    id:"Apa pendapatmu tentang Reinheart sekarang?"
+  },
+  {
+    section:"01 · First Impression",
+    en:"If you had to describe Reinheart in three words, what would they be?",
+    id:"Kalau harus menggambarkan Reinheart dalam tiga kata, apa saja?"
+  },
+  {
+    section:"01 · First Impression",
+    en:"What makes Reinheart different from other people?",
+    id:"Apa yang membuat Reinheart berbeda dari orang lain?"
+  },
+  {
+    section:"01 · First Impression",
+    en:"What is something about Reinheart that people might misunderstand?",
+    id:"Apa hal tentang Reinheart yang mungkin sering disalahpahami orang?"
+  },
+
+  {
+    section:"02 · Our Connection",
+    en:"How would you describe our relationship?",
+    id:"Bagaimana kamu menggambarkan hubungan kita?"
+  },
+  {
+    section:"02 · Our Connection",
+    en:"What is your favorite memory with me?",
+    id:"Apa kenangan favoritmu bersamaku?"
+  },
+  {
+    section:"02 · Our Connection",
+    en:"When do you feel most comfortable talking to me?",
+    id:"Kapan kamu merasa paling nyaman berbicara denganku?"
+  },
+  {
+    section:"02 · Our Connection",
+    en:"What do you think is the best thing about our connection?",
+    id:"Menurutmu, apa hal terbaik dari hubungan kita?"
+  },
+  {
+    section:"02 · Our Connection",
+    en:"If we could no longer meet or talk as often, what would you miss?",
+    id:"Kalau suatu saat kita tidak bisa sering bertemu atau berbicara lagi, apa yang akan kamu rindukan?"
+  },
+
+  {
+    section:"03 · Deep & Personal",
+    en:"Do you think Reinheart is someone who easily shares his feelings?",
+    id:"Menurutmu, apakah Reinheart termasuk orang yang mudah menceritakan perasaannya?"
+  },
+  {
+    section:"03 · Deep & Personal",
+    en:"What do you think Reinheart keeps to himself?",
+    id:"Menurutmu, hal apa yang biasanya Reinheart simpan sendiri?"
+  },
+  {
+    section:"03 · Deep & Personal",
+    en:"What do you think makes Reinheart happy?",
+    id:"Menurutmu, apa yang bisa membuat Reinheart bahagia?"
+  },
+  {
+    section:"03 · Deep & Personal",
+    en:"What do you think Reinheart worries about the most?",
+    id:"Menurutmu, apa yang paling sering Reinheart khawatirkan?"
+  },
+  {
+    section:"03 · Deep & Personal",
+    en:"What is one thing you wish Reinheart knew?",
+    id:"Apa satu hal yang ingin kamu sampaikan agar Reinheart mengetahuinya?"
+  },
+
+  {
+    section:"04 · How Well Do You Know Me?",
+    en:"When is Reinheart's birthday?",
+    id:"Kapan ulang tahun Reinheart?"
+  },
+  {
+    section:"04 · How Well Do You Know Me?",
+    en:"Do you know the names of Reinheart's parents?",
+    id:"Apakah kamu tahu nama orang tua Reinheart?"
+  },
+  {
+    section:"04 · How Well Do You Know Me?",
+    en:"What is Reinheart's favorite food?",
+    id:"Apa makanan favorit Reinheart?"
+  },
+  {
+    section:"04 · How Well Do You Know Me?",
+    en:"Who do you think is Reinheart's closest friend?",
+    id:"Menurutmu, siapa teman terdekat Reinheart?"
+  },
+  {
+    section:"04 · How Well Do You Know Me?",
+    en:"Is Reinheart more introverted or extroverted? Why?",
+    id:"Menurutmu, Reinheart lebih introvert atau extrovert? Mengapa?"
+  },
+
+  {
+    section:"05 · Your Honest Opinion",
+    en:"What do you like most about Reinheart?",
+    id:"Apa hal yang paling kamu sukai dari Reinheart?"
+  },
+  {
+    section:"05 · Your Honest Opinion",
+    en:"What is one habit of Reinheart that you dislike?",
+    id:"Apa satu kebiasaan Reinheart yang kurang kamu sukai?"
+  },
+  {
+    section:"05 · Your Honest Opinion",
+    en:"What do you think Reinheart needs to improve?",
+    id:"Menurutmu, apa yang perlu Reinheart perbaiki dari dirinya?"
+  },
+  {
+    section:"05 · Your Honest Opinion",
+    en:"Have I ever made you feel disappointed? If so, why?",
+    id:"Apakah aku pernah membuatmu kecewa? Kalau iya, karena apa?"
+  },
+  {
+    section:"05 · Your Honest Opinion",
+    en:"What advice would you give to Reinheart?",
+    id:"Nasihat apa yang ingin kamu berikan kepada Reinheart?"
+  },
+
+  {
+    section:"06 · Imagine With Me",
+    en:"If Reinheart were a place, what place would he be?",
+    id:"Kalau Reinheart adalah sebuah tempat, menurutmu tempat apa?"
+  },
+  {
+    section:"06 · Imagine With Me",
+    en:"If Reinheart were a song, what kind of song would he be?",
+    id:"Kalau Reinheart adalah sebuah lagu, lagu seperti apa yang menggambarkannya?"
+  },
+  {
+    section:"06 · Imagine With Me",
+    en:"Where do you imagine Reinheart will be in five years?",
+    id:"Menurutmu, Reinheart akan berada di mana lima tahun lagi?"
+  },
+  {
+    section:"06 · Imagine With Me",
+    en:"What is one thing you hope Reinheart achieves in life?",
+    id:"Apa satu hal yang kamu harapkan bisa Reinheart capai dalam hidupnya?"
+  },
+  {
+    section:"06 · Imagine With Me",
+    en:"Is there anything else you want to tell me?",
+    id:"Adakah hal lain yang ingin kamu sampaikan kepadaku?"
+  }
+];
+
+let current = 0;
+let answers = Array(questions.length).fill("");
+let respondent = "";
+let audioContext = null;
+let oscillator = null;
+let gainNode = null;
+let musicPlaying = false;
+
+function startQuiz() {
+  const name = document.getElementById("respondent").value.trim();
+  if (!name) {
+    alert("Please enter your name first!");
+    return;
+  }
+  respondent = name;
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[current];
+  document.getElementById("sectionName").textContent = q.section;
+  document.getElementById("chapter").textContent =
+    "CHAPTER " + String(Math.floor(current / 5) + 1).padStart(2,"0");
+  document.getElementById("counter").textContent =
+    (current + 1) + " / " + questions.length;
+  document.getElementById("question").textContent = q.en;
+  document.getElementById("translation").textContent = q.id;
+  document.getElementById("answer").value = answers[current];
+  document.getElementById("bar").style.width =
+    ((current + 1) / questions.length * 100) + "%";
+  document.getElementById("nextBtn").textContent =
+    current === questions.length - 1 ? "FINISH ✓" : "NEXT →";
+}
+
+function saveCurrent() {
+  answers[current] = document.getElementById("answer").value.trim();
+}
+
+function nextQuestion() {
+  saveCurrent();
+  if (current < questions.length - 1) {
+    current++;
+    showQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function previousQuestion() {
+  saveCurrent();
+  if (current > 0) {
+    current--;
+    showQuestion();
+  }
+}
+
+function finishQuiz() {
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("ending").style.display = "block";
+  submitToSheets();
+}
+
+function getSubmission() {
+  return {
+    name: respondent,
+    answers: questions.map((q,i) => ({
+      question:q.en,
+      translation:q.id,
+      answer:answers[i] || "(No answer)"
+    }))
+  };
+}
+
+async function submitToSheets() {
+  if (SCRIPT_URL.includes("PASTE_YOUR")) {
+    console.warn("Google Apps Script URL has not been configured.");
+    return;
+  }
+
+  try {
+    const data = getSubmission();
+    const formData = new URLSearchParams();
+    formData.append("payload", JSON.stringify(data));
+
+    await fetch(SCRIPT_URL, {
+      method:"POST",
+      mode:"no-cors",
+      body:formData
+    });
+
+    console.log("Submission request sent.");
+  } catch (error) {
+    console.error("Submission error:",error);
+  }
+}
+
+function getFullText() {
+  let result = "THROUGH YOUR EYES — THE REINHEART EDITION\n";
+  result += "Respondent: " + respondent + "\n\n";
+
+  questions.forEach((q,i) => {
+    result += (i+1) + ". " + q.en + "\n";
+    result += q.id + "\n";
+    result += "Answer: " + (answers[i] || "(No answer)") + "\n\n";
+  });
+
+  return result;
+}
+
+function downloadAnswers() {
+  const blob = new Blob([getFullText()], {type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Through-Your-Eyes-Answers.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function sendWhatsApp() {
+  const text = encodeURIComponent(getFullText());
+  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + text;
+  window.open(url,"_blank");
+}
+
+// Original ambient music generated by the browser
+function toggleMusic() {
+  const btn = document.getElementById("musicBtn");
+
+  if (!audioContext) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) {
+      alert("Your browser does not support background music.");
+      return;
+    }
+    audioContext = new AudioCtx();
+    oscillator = audioContext.createOscillator();
+    gainNode = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = 174.61;
+    gainNode.gain.value = 0;
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+    oscillator.start();
+  }
+
+  if (audioContext.state === "suspended") audioContext.resume();
+
+  musicPlaying = !musicPlaying;
+  gainNode.gain.setTargetAtTime(
+    musicPlaying ? 0.035 : 0,
+    audioContext.currentTime,
+    0.5
+  );
+  btn.textContent = musicPlaying ? "♫ Pause Music" : "♫ Play Music";
+}
+</script>
+</body>
+</html>
